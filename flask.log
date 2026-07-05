@@ -17,3 +17,9 @@
 127.0.0.1 - - [05/Jul/2026 16:53:50] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
 127.0.0.1 - - [05/Jul/2026 16:53:50] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
 127.0.0.1 - - [05/Jul/2026 17:00:22] "GET / HTTP/1.1" 200 -
+ * Detected change in '/Users/sachinkumar/Desktop/expense-tracker/app.py', reloading
+ * Restarting with stat
+  File "/Users/sachinkumar/Desktop/expense-tracker/app.py", line 1
+    !from flask import Flask, render_template
+    ^
+SyntaxError: invalid syntax
