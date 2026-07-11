@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block head %}
+{{ super() }}
+<style>
+    .terms-section {
+        padding: 5rem 2rem;
+        background: var(--paper-warm);
+    }
+    .terms-inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+    }
+    .terms-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        color: var(--ink);
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    .terms-section h2 {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--ink);
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--accent);
+        padding-left: 1rem;
+    }
+    .terms-section p {
+        font-size: 1rem;
+        color: var(--ink-muted);
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block title %}Terms and Conditions - Spendly{% endblock %}
+
+{% block content %}
+<section class="terms-section">
+    <div class="terms-inner">
+        <h1 class="terms-title">Terms and Conditions</h1>
+        <div class="terms-content">
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing or using Spendly ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Service.</p>
+
+            <h2>2. Use of Service</h2>
+            <p>Spendly provides a personal expense tracking service that allows users to record, categorize, and analyze their financial transactions. You agree to use the Service only for lawful purposes and in accordance with these Terms.</p>
+
+            <h2>3. User Data</h2>
+            <p>We collect and store financial data that you voluntarily enter into the application. This data is stored securely and is used solely to provide you with the expense tracking functionality. We do not sell your personal financial data to third parties.</p>
+
+            <h2>4. Limitation of Liability</h2>
+            <p>To the maximum extent permitted by law, Spendly shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from your access to or use of the Service.</p>
+
+            <h2>5. Changes to Terms</h2>
+            <p>We reserve the right to modify or replace these Terms at any time. If a revision is material, we will provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+
+            <h2>6. Contact Information</h2>
+            <p>If you have any questions about these Terms, please contact us.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

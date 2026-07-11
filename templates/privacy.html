@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block head %}
+{{ super() }}
+<style>
+    .privacy-section {
+        padding: 5rem 2rem;
+        background: var(--paper-warm);
+    }
+    .privacy-inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+    }
+    .privacy-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        color: var(--ink);
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    .privacy-section h2 {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--ink);
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--accent);
+        padding-left: 1rem;
+    }
+    .privacy-section p {
+        font-size: 1rem;
+        color: var(--ink-muted);
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block title %}Privacy Policy - Spendly{% endblock %}
+
+{% block content %}
+<section class="privacy-section">
+    <div class="privacy-inner">
+        <h1 class="privacy-title">Privacy Policy</h1>
+        <div class="privacy-content">
+            <h2>1. Information We Collect</h2>
+            <p>We collect information you provide directly to us, such as when you create an account, log your expenses, or contact us for support. This may include your name, email address, and the financial transaction data you choose to record in the app.</p>
+
+            <h2>2. How We Use Your Information</h2>
+            <p>We use your personal information to provide, maintain, and improve our services, to communicate with you about your account and our services, and to protect against fraud and security threats. Your financial data is used solely to provide you with the expense tracking functionality you expect from Spendly.</p>
+
+            <h2>3. Data Storage and Security</h2>
+            <p>We take the security of your personal information seriously and use appropriate technical and organizational measures to protect it. Your financial data is stored securely and is not shared with third parties for marketing purposes.</p>
+
+            <h2>4. Data Sharing and Disclosure</h2>
+            <p>We do not sell, rent, or otherwise disclose your personal information to third parties, except as necessary to provide our service (such as payment processing) or as required by law. We may share aggregated, anonymized data with third parties for research or analytical purposes.</p>
+
+            <h2>5. Your Rights and Choices</h2>
+            <p>You have the right to access, correct, or delete your personal information at any time. You can exercise these rights through your account settings or by contacting us directly. You may also opt out of certain communications by following the unsubscribe instructions in any email you receive from us.</p>
+
+            <h2>6. Changes to This Privacy Policy</h2>
+            <p>We may update this privacy policy from time to time to reflect changes in our practices or legal requirements. We will notify you of any material changes by posting the updated policy on this page and, if appropriate, by notifying you via email.</p>
+
+            <h2>7. Contact Information</h2>
+            <p>If you have any questions about this privacy policy or our privacy practices, please contact us.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
