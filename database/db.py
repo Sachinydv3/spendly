@@ -1,4 +1,7 @@
 import sqlite3
+from werkzeug.security import generate_password_hash
+from datetime import date, timedelta
+
 
 def get_db():
     """Returns a SQLite connection with foreign keys enabled and row factory set to sqlite3.Row."""
@@ -6,6 +9,7 @@ def get_db():
     conn.row_factory = sqlite3.Row
     conn.execute('PRAGMA foreign_keys = ON')
     return conn
+
 
 def init_db():
     """Creates the database tables if they don't exist."""
@@ -16,19 +20,20 @@ def init_db():
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE NOT NULL,
+            name TEXT NOT NULL,
             email TEXT UNIQUE NOT NULL,
-            password_hash TEXT NOT NULL
+            password_hash TEXT NOT NULL,
+            created_at TEXT DEFAULT (datetime('now'))
         )
     ''')
 
-    # Create categories table
+    # Create categories table (for custom categories per user)
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS categories (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             user_id INTEGER NOT NULL,
-            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
         )
     ''')
 
@@ -36,18 +41,19 @@ def init_db():
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS expenses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            amount REAL NOT NULL,
-            description TEXT,
-            date TEXT NOT NULL,
-            category_id INTEGER NOT NULL,
             user_id INTEGER NOT NULL,
-            FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE,
-            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+            amount REAL NOT NULL,
+            category TEXT NOT NULL,
+            date TEXT NOT NULL,  -- YYYY-MM-DD format
+            description TEXT,
+            created_at TEXT DEFAULT (datetime('now')),
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
         )
     ''')
 
     conn.commit()
     conn.close()
+
 
 def seed_db():
     """Inserts sample data for development testing."""
@@ -60,39 +66,35 @@ def seed_db():
 
     if user_count == 0:
         # Insert a sample user
+        password_hash = generate_password_hash('demo123')
         cursor.execute(
-            'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)',
-            ('user1', 'user@example.com', 'hashed_password_placeholder')
+            'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
+            ('Demo User', 'demo@spendly.com', password_hash)
         )
         user_id = cursor.lastrowid
 
-        # Insert sample categories
-        categories = [
-            ('Food', user_id),
-            ('Transport', user_id),
-            ('Entertainment', user_id),
-            ('Shopping', user_id),
-            ('Utilities', user_id)
-        ]
-        cursor.executemany(
-            'INSERT INTO categories (name, user_id) VALUES (?, ?)',
-            categories
-        )
-
-        # Insert sample expenses
-        from datetime import date, timedelta
+        # Insert sample expenses with fixed categories
         today = date.today()
-        expenses = [
-            (250.00, 'Groceries', today.isoformat(), 1, user_id),  # Food category id is 1
-            (120.00, 'Gas', (today - timedelta(days=1)).isoformat(), 2, user_id),  # Transport
-            (500.00, 'Concert tickets', (today - timedelta(days=2)).isoformat(), 3, user_id),  # Entertainment
-            (50.00, 'Book', (today - timedelta(days=3)).isoformat(), 1, user_id),  # Food
-            (30.00, 'Bus fare', (today - timedelta(days=4)).isoformat(), 2, user_id),  # Transport
+
+        # Create 8 expenses, ensuring at least one per category
+        # We'll distribute: first 7 each get one, the 8th goes to 'Other' again
+        expenses_data = [
+            (250.00, 'Groceries', today.isoformat(), 'Food'),
+            (120.00, 'Gas', (today - timedelta(days=1)).isoformat(), 'Transport'),
+            (85.50, 'Electricity bill', (today - timedelta(days=2)).isoformat(), 'Bills'),
+            (45.00, 'Pharmacy', (today - timedelta(days=3)).isoformat(), 'Health'),
+            (500.00, 'Concert tickets', (today - timedelta(days=4)).isoformat(), 'Entertainment'),
+            (75.25, 'New shirt', (today - timedelta(days=5)).isoformat(), 'Shopping'),
+            (20.00, 'Donation', (today - timedelta(days=6)).isoformat(), 'Other'),
+            (33.50, 'Office supplies', (today - timedelta(days=7)).isoformat(), 'Other'),
         ]
-        cursor.executemany(
-            'INSERT INTO expenses (amount, description, date, category_id, user_id) VALUES (?, ?, ?, ?, ?)',
-            expenses
-        )
+
+        for amount, description, expense_date, category in expenses_data:
+            cursor.execute(
+                '''INSERT INTO expenses (amount, description, date, category, user_id)
+                   VALUES (?, ?, ?, ?, ?)''',
+                (amount, description, expense_date, category, user_id)
+            )
 
         conn.commit()
 

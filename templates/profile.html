@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1 class="profile-title">My Profile</h1>
+            <p class="profile-subtitle">Manage your account and expenses</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-header-info">
+                <div class="profile-avatar">
+                    <span class="avatar-icon">◈</span>
+                </div>
+                <div class="profile-details">
+                    <h2 class="profile-name">{{ user.name }}</h2>
+                    <p class="profile-email">{{ user.email }}</p>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                {% for stat in stats %}
+                <div class="stat-card">
+                    <h3 class="stat-label">{{ stat.label }}</h3>
+                    <p class="stat-value">{{ stat.value }}</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="profile-actions">
+                <a href="#" class="btn-primary">Edit Profile</a>
+                <a href="{{ url_for('add_expense') }}" class="btn-primary">Add Expense</a>
+                <a href="{{ url_for('logout') }}" class="btn-ghost">Logout</a>
+            </div>
+        </div>
+
+        <div class="profile-section-title">
+            <h2>Recent Expenses</h2>
+            <a href="{{ url_for('add_expense') }}" class="btn-ghost">Add New</a>
+        </div>
+
+        <div class="expenses-list">
+            {% for expense in recent_expenses %}
+            <div class="expense-item">
+                <div class="expense-item-info">
+                    <span class="expense-category">{{ expense.category }}</span>
+                    <span class="expense-date">{{ expense.date }}</span>
+                </div>
+                <div class="expense-item-amount">{{ expense.amount }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if recent_expenses|length == 0 %}
+        <p class="empty-state">No expenses recorded yet. <a href="{{ url_for('add_expense') }}">Add your first expense</a>.</p>
+        {% endif %}
+
+        <div class="profile-section-title">
+            <h2>Category Breakdown</h2>
+        </div>
+
+        <div class="category-breakdown">
+            {% for category in categories %}
+            <div class="category-item">
+                <span class="category-name">{{ category.name }}</span>
+                <span class="category-total">{{ category.total }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block styles %}
+<style>
+    .profile-section {
+        min-height: calc(100vh - 60px - 100px);
+        padding: 3rem 2rem;
+    }
+
+    .profile-container {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .profile-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        color: var(--ink);
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-subtitle {
+        font-size: 1rem;
+        color: var(--ink-muted);
+    }
+
+    .profile-card {
+        background: var(--paper-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .profile-header-info {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        background: var(--accent-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .avatar-icon {
+        font-size: 2rem;
+        color: var(--accent);
+    }
+
+    .profile-details {
+        text-align: left;
+    }
+
+    .profile-name {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        color: var(--ink);
+        margin-bottom: 0.25rem;
+    }
+
+    .profile-email {
+        font-size: 1rem;
+        color: var(--ink-muted);
+    }
+
+    .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: var(--paper-warm);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-sm);
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--ink);
+    }
+
+    .profile-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .profile-section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-section-title h2 {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        color: var(--ink);
+    }
+
+    .expenses-list {
+        background: var(--paper-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+    }
+
+    .expense-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem;
+        border-bottom: 1px solid var(--border-soft);
+    }
+
+    .expense-item:last-child {
+        border-bottom: none;
+    }
+
+    .expense-item-info {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .expense-category {
+        background: var(--accent-light);
+        color: var(--accent);
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .expense-date {
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+    }
+
+    .expense-item-amount {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: var(--ink-muted);
+        font-size: 1.125rem;
+    }
+
+    .empty-state a {
+        color: var(--accent);
+        font-weight: 500;
+    }
+
+    .category-breakdown {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .category-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem;
+        background: var(--paper-warm);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-sm);
+    }
+
+    .category-name {
+        font-size: 0.95rem;
+        color: var(--ink-muted);
+    }
+
+    .category-total {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+        .profile-section {
+            padding: 2rem 1rem;
+        }
+
+        .profile-header-info {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .profile-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .profile-section-title {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .expense-item {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .expense-item-info {
+            flex-wrap: wrap;
+        }
+
+        .expense-item-amount {
+            align-self: flex-end;
+        }
+
+        .category-breakdown {
+            align-items: stretch;
+        }
+
+        .category-item {
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}
